@@ -1,0 +1,117 @@
+Product Requirements Document
+Project: MediReach – Emergency Mobility Network for Rural Healthcare Access
+
+1. Product Overview
+   MediReach is a technology-driven emergency mobility and coordination platform designed to improve healthcare access in rural and semi-urban regions. The system enables rapid emergency response by connecting patients in distress with nearby volunteer drivers, ambulances, and medical facilities through intelligent routing, AI-based triage, and real-time communication. MediReach focuses on minimizing response times, improving pre-hospital care coordination, and enabling hospitals to prepare in advance for incoming emergency cases.
+
+2. Problem Statement
+   Rural healthcare systems suffer from delayed emergency response due to limited ambulance availability, poor road infrastructure, lack of real-time coordination, and inadequate triage mechanisms. Patients often face critical delays in reaching hospitals, leading to preventable morbidity and mortality. Existing emergency systems are centralized, infrastructure-heavy, and poorly optimized for low-connectivity environments. MediReach addresses these gaps by leveraging decentralized volunteer networks, AI-driven prioritization, and adaptive routing to ensure timely medical intervention.
+
+3. Goals and Objectives
+   The primary goal of MediReach is to reduce emergency response time and improve patient outcomes in rural settings. Key objectives include enabling one-tap emergency access, accurately prioritizing patients based on severity, efficiently matching patients with nearby resources, optimizing travel routes under varying connectivity conditions, and ensuring seamless communication among patients, drivers, and hospitals. The system also aims to provide actionable analytics for operational improvement and policy planning.
+
+4. Scope of the System
+   The scope includes a web-based patient and volunteer interface, backend services for emergency processing, AI-driven triage and prediction models, real-time tracking and communication modules, and hospital dashboards. The system supports both online and limited offline functionality. Physical ambulance management, medical diagnosis, and treatment decisions remain outside the system’s scope.
+
+5. Functional Requirements
+   The system shall provide a one-tap SOS emergency request mechanism.
+   The system shall capture patient GPS coordinates in real time and fallback to cached location data in offline mode.
+   The system shall collect basic patient health information and emergency type.
+   The system shall register and manage volunteer drivers with vehicle and availability details.
+   The system shall maintain hospital profiles including location, capacity, and specialization.
+   The system shall compute a patient triage priority score using ML models.
+   The system shall identify and notify the nearest available driver or ambulance.
+   The system shall calculate and display optimal routes with ETA.
+   The system shall enable real-time GPS tracking for patients, drivers, and hospitals.
+   The system shall support in-app chat between driver and patient or family.
+   The system shall notify hospitals with pre-arrival patient data.
+   The system shall generate trip completion reports and volunteer activity logs.
+   The system shall provide analytics dashboards for response time and system performance.
+
+6. Non-Functional Requirements
+   The system shall support real-time operations with low latency.
+   The system shall be scalable to support increasing users and emergencies.
+   The system shall function under low-bandwidth and intermittent connectivity.
+   The system shall ensure high availability and fault tolerance.
+   The system shall comply with data privacy and security best practices.
+   The system shall be responsive across devices and browsers.
+
+7. System Architecture Overview
+   MediReach follows a modular, service-oriented architecture. The frontend web application handles user interactions. The backend REST services manage core business logic, data persistence, and ML inference. Real-time services operate via WebSockets for tracking and chat. ML models are deployed as backend services for triage and prediction. Cloud infrastructure hosts compute, storage, and databases, with Redis used for caching and priority queue management.
+
+8. Data Sources and Datasets
+   Patient-provided emergency and health data.
+   Volunteer driver registration and activity data.
+   Hospital facility metadata and availability information.
+   Publicly available EMS response time datasets for model training and validation.
+   Traffic and road condition data from external mapping services.
+
+9. AI/ML Models and Algorithms
+   Patient triage classification using Random Forest, XGBoost, or Gradient Boosting models.
+   Response time prediction using Gradient Boosting Regressor or LSTM for temporal trends.
+   Routing optimization using A* algorithm with heuristic functions for real-time performance.
+   Offline routing using Dijkstra’s algorithm with cached maps.
+   Resource allocation using Nearest Neighbor algorithms.
+   Critical case handling using heap-based priority queue mechanisms.
+
+10. Third-Party Integrations
+    Mapping and routing services via Google Maps API or Mapbox.
+    Cloud services via AWS EC2, RDS, Lambda, and S3.
+    Real-time communication via Socket.io.
+    Authentication using JWT standards.
+
+11. User Experience Flow
+    A patient initiates an emergency through the SOS button. The system captures location and health details. AI triage assigns a priority level. Nearby drivers are identified and notified. Upon acceptance, routing is calculated and live tracking begins. Hospitals receive pre-arrival data. Communication continues during transit. The trip concludes with logging and analytics updates.
+
+12. Alerting and Notification Logic
+    Emergency alerts are broadcast to nearby volunteers based on radius and availability.
+    High and critical cases are prioritized in notification queues.
+    Hospitals receive automated pre-arrival alerts.
+    System-generated notifications inform patients and families of driver assignment and ETA.
+
+13. Analytics and Reporting
+    Response time analysis by region and severity.
+    Volunteer engagement and performance metrics.
+    Emergency volume and outcome statistics.
+    Prediction accuracy reports for ML models.
+    Operational dashboards for administrators.
+
+14. Security and Privacy Considerations
+    All data transmissions shall be encrypted in transit and at rest.
+    Role-based access control shall restrict sensitive information.
+    JWT-based authentication shall secure user sessions.
+    Minimal health data shall be collected strictly for emergency response.
+    Audit logs shall track system access and actions.
+
+15. Deployment Strategy
+    The system is designed for cloud deployment on AWS infrastructure. Backend services run on EC2 instances, databases on RDS, caching on Redis, and serverless tasks on Lambda. Deployment is modular to allow phased rollout. Website deployment is optional and excluded from current scope.
+
+16. Assumptions and Constraints
+    Users have access to a smartphone or web-enabled device.
+    Volunteer drivers are self-registered and not medically trained.
+    Public EMS datasets are representative for model training.
+    Offline mode supports limited routing accuracy.
+    Regulatory and legal frameworks are assumed to be handled externally.
+
+17. Success Metrics
+    Reduction in average emergency response time.
+    Accuracy of triage severity classification.
+    Volunteer acceptance and completion rates.
+    System uptime and latency metrics.
+    Positive feedback from patients and healthcare facilities.
+
+18. Risks and Mitigation
+    Risk of inaccurate triage predictions mitigated through continuous model retraining.
+    Connectivity failures mitigated through offline caching and fallback routing.
+    Volunteer unavailability mitigated through broadcast notifications.
+    Data privacy risks mitigated through encryption and access controls.
+
+19. Future Enhancements
+    Integration with wearable health devices for real-time vitals.
+    Mobile-native applications for patients and volunteers.
+    Advanced traffic prediction using deep learning.
+    Government and public ambulance system integration.
+    Multilingual and voice-based emergency activation.
+
+20. Conclusion
+    MediReach presents a scalable, AI-enabled emergency mobility solution tailored for rural healthcare challenges. By combining intelligent triage, optimized routing, decentralized volunteer networks, and real-time coordination, the system aims to significantly improve emergency response efficiency and patient outcomes while remaining adaptable to low-resource environments.
